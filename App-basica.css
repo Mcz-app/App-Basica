@@ -1,0 +1,679 @@
+/* Variables CSS para el Plan Básico */
+:root[data-theme="basic"] {
+    --primary-color: #4CAF50; /* Verde vibrante, fresco */
+    --secondary-color: #66BB6A; /* Tono de verde más suave */
+    --accent-color: #2196F3; /* Azul cielo brillante para acentos */
+    --background-light: #E8F5E9; /* Verde muy claro, casi blanco */
+    --background-card: #FFFFFF; /* Blanco puro para tarjetas */
+    --text-dark: #2C3E50; /* Azul oscuro para texto principal */
+    --text-medium: #7F8C8D; /* Gris medio para texto secundario */
+    --border-light: #B2DFDB; /* Borde sutil, verde azulado claro */
+    --error-color: #D32F2F; /* Rojo estándar para errores */
+    --success-color: #388E3C; /* Verde estándar para éxito */
+
+    /* Colores para elementos deshabilitados/premium callouts */
+    --disabled-color: #BDC3C7; /* Gris para elementos deshabilitados */
+    --disabled-text-color: #AAB7B8; /* Texto más claro para deshabilitados */
+    --premium-label-bg: #F0F5F9; /* Fondo claro para etiquetas premium */
+    --premium-label-text: #4A5C70; /* Texto oscuro para etiquetas premium */
+}
+
+/* Estilos Generales */
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    display: flex; /* Usar flexbox para centrar el contenedor principal */
+    justify-content: center;
+    align-items: flex-start; /* Alinear arriba para contenido largo */
+    min-height: 100vh; /* Asegura que ocupe al menos toda la altura de la vista */
+    padding: 20px 0; /* Padding vertical general */
+}
+
+/* Contenedor Principal de la Aplicación */
+.peacefreq-app-container {
+    max-width: 900px; /* Un poco más estrecho que Premium para una sensación más "ligera" */
+    width: 95%; /* Responsive */
+    margin: 0 auto; /* Centrar horizontalmente */
+    padding: 20px; /* Menos padding que Premium */
+    background-color: var(--background-card);
+    border-radius: 12px; /* Menos redondeado que Premium */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); /* Sombra más sutil */
+    display: flex;
+    flex-direction: column;
+    gap: 25px; /* Menos espacio entre secciones */
+}
+
+/* Estilos de Títulos */
+h1, h2, h3 {
+    color: var(--primary-color);
+    margin-top: 0;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 1.8rem;
+    border-bottom: 1px solid var(--border-light); /* Borde más sutil */
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 1.4rem;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+}
+
+p {
+    color: var(--text-medium);
+    margin-bottom: 10px;
+}
+
+/* Contenedor de Módulos (Secciones) */
+.module-container {
+    padding: 15px;
+    background-color: var(--background-card); /* Misma tarjeta blanca, pero con menos sombra si no es .peacefreq-app-container */
+    border-radius: 8px; /* Ligeramente redondeado */
+    /* box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); /* Opcional: sombra más ligera para sub-módulos */
+}
+
+.no-shadow {
+    box-shadow: none !important; /* Para anular sombras explícitas en HTML */
+}
+
+.no-border {
+    border: none !important;
+}
+
+.no-padding {
+    padding: 0 !important;
+}
+
+
+/* Mensajes de Instrucciones/Información */
+.section-instructions {
+    font-size: 0.95rem;
+    color: var(--text-medium);
+    margin-bottom: 15px;
+}
+
+.instructions-box {
+    background-color: rgba(var(--primary-color-rgb), 0.05); /* Un toque del color primario */
+    border-left: 4px solid var(--primary-color);
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.instructions-box h4 {
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.instructions-box ul {
+    list-style: none; /* Eliminar viñetas predeterminadas */
+    padding-left: 0;
+    margin: 0;
+}
+
+.instructions-box ul li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 8px;
+    color: var(--text-dark); /* Texto de instrucción más oscuro */
+}
+
+.instructions-box ul li::before {
+    content: '✓'; /* O un ícono de Font Awesome si se prefiere */
+    font-family: 'Font Awesome 5 Free'; /* Asegúrate de que Font Awesome esté enlazado */
+    font-weight: 900;
+    color: var(--primary-color);
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+/* Banner de Actualización (Plan Básico) */
+.upgrade-prompt-banner {
+    background-color: var(--accent-color); /* Utiliza el color de acento del Básico (azul cielo) */
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 20px;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.upgrade-prompt-banner p {
+    color: white;
+    margin: 0;
+}
+
+.upgrade-prompt-banner .upgrade-link {
+    color: var(--text-dark); /* Color oscuro para el link sobre fondo claro */
+    text-decoration: underline;
+    font-weight: 700;
+}
+
+.upgrade-prompt-banner .upgrade-link:hover {
+    color: var(--text-dark); /* Mantener oscuro en hover */
+    text-decoration: none;
+}
+
+.bottom-banner {
+    margin-top: 30px;
+}
+
+/* Etiquetas de "Premium" para funciones deshabilitadas */
+.premium-feature-callout {
+    color: var(--text-dark); /* Color más visible para destacar */
+    font-weight: 600;
+    background-color: var(--premium-label-bg);
+    padding: 5px 10px;
+    border-radius: 5px;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+.premium-label {
+    background-color: var(--premium-label-bg);
+    color: var(--premium-label-text);
+    font-size: 0.8rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 5px;
+    font-weight: 600;
+}
+
+
+/* Pestañas de Navegación */
+.tab-buttons-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap; /* Permite que las pestañas se envuelvan en pantallas pequeñas */
+    gap: 10px; /* Espacio entre botones de pestaña */
+}
+
+.tab-button {
+    background-color: var(--background-light);
+    color: var(--text-medium);
+    border: 1px solid var(--border-light);
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    flex-grow: 1; /* Permite que los botones crezcan */
+    max-width: 200px; /* Limita el ancho en pantallas grandes */
+}
+
+.tab-button:hover:not(.active) {
+    background-color: var(--border-light);
+    color: var(--text-dark);
+}
+
+.tab-button.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 8px rgba(var(--primary-color-rgb), 0.2);
+}
+
+/* Contenido de Pestañas */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Sub-pestañas (Generador Binaural vs Frecuencia Pura) */
+.sub-tab-buttons-container {
+    display: flex;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.sub-tab-button {
+    background-color: transparent;
+    color: var(--text-medium);
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent; /* Para la barra activa */
+}
+
+.sub-tab-button:hover:not(.active) {
+    color: var(--text-dark);
+}
+
+.sub-tab-button.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+.sub-tab-content {
+    display: none;
+}
+
+.sub-tab-content.active {
+    display: block;
+}
+
+/* Controles de Generadores (Frecuencia, Forma de Onda) */
+.generator-controls,
+#ambient-mixer-controls-basic .sound-controls-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.control-label {
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+    display: block; /* Asegura que la etiqueta esté en su propia línea */
+}
+
+input[type="number"],
+input[type="range"],
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-light);
+    border-radius: 6px;
+    font-size: 1rem;
+    color: var(--text-dark);
+    background-color: var(--background-light); /* Fondo ligeramente diferenciado */
+}
+
+input[type="number"]:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(var(--accent-color-rgb), 0.2);
+}
+
+input[type="range"] {
+    -webkit-appearance: none; /* Eliminar estilo predeterminado de Chrome/Safari */
+    appearance: none;
+    height: 8px;
+    background: var(--border-light);
+    outline: none;
+    opacity: 0.8;
+    transition: opacity .2s;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    margin-top: -6px; /* Ajuste para centrar el pulgar en la pista */
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.frequency-display {
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-top: 10px;
+}
+
+.frequency-display span {
+    color: var(--primary-color);
+}
+
+/* Botones de Forma de Onda */
+.waveform-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.waveform-button {
+    background-color: var(--background-light);
+    color: var(--text-dark);
+    border: 1px solid var(--border-light);
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    flex: 1; /* Permite que los botones ocupen espacio */
+    min-width: 90px; /* Asegura un ancho mínimo */
+    position: relative; /* Para la etiqueta Premium */
+    overflow: hidden; /* Asegura que la etiqueta premium no sobresalga */
+}
+
+.waveform-button:hover:not(.active):not(.disabled-feature) {
+    background-color: var(--border-light);
+    color: var(--text-dark);
+}
+
+.waveform-button.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: 0 3px 6px rgba(var(--primary-color-rgb), 0.2);
+}
+
+.waveform-button.disabled-feature {
+    background-color: var(--disabled-color);
+    color: var(--disabled-text-color);
+    border-color: var(--disabled-color);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.waveform-button.disabled-feature .premium-label {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 3px 6px;
+    background-color: var(--accent-color); /* Usa el acento del básico para la etiqueta */
+    color: white;
+    font-size: 0.7em;
+    border-bottom-left-radius: 6px;
+    font-weight: bold;
+    line-height: 1;
+    transform: translate(5px, -5px); /* Ajusta la posición */
+    pointer-events: none; /* No interfiere con el cursor */
+}
+
+/* Input para nombre de audio */
+input[type="text"]#audio-name-input-basic,
+input[type="text"]#ambient-audio-name-input-basic {
+    width: calc(100% - 22px); /* Ancho completo menos padding y borde */
+    padding: 12px;
+    border: 1px solid var(--border-light);
+    border-radius: 6px;
+    font-size: 1rem;
+    margin-top: 10px;
+    background-color: var(--background-light);
+}
+
+input[type="text"]#audio-name-input-basic::placeholder,
+input[type="text"]#ambient-audio-name-input-basic::placeholder {
+    color: var(--text-medium);
+    opacity: 0.7;
+}
+
+/* Controles de Duración y Repetición */
+.timer-repeat-group {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+    flex-wrap: wrap; /* Para responsividad */
+}
+
+.timer-repeat-group .control-item {
+    flex: 1;
+    min-width: 150px; /* Para que no se encojan demasiado */
+}
+
+/* Botones Principales de Acción (Generar, etc.) */
+.peacefreq-primary-call-to-action {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    width: 100%; /* Ocupa todo el ancho disponible */
+    box-shadow: 0 4px 10px rgba(var(--primary-color-rgb), 0.2);
+}
+
+.peacefreq-primary-call-to-action:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(var(--primary-color-rgb), 0.3);
+}
+
+.peacefreq-primary-call-to-action:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(var(--primary-color-rgb), 0.2);
+}
+
+.full-width-cta {
+    display: block; /* Asegura que el botón ocupe todo el ancho */
+    margin-top: 20px;
+}
+
+/* Controles de Sonidos Ambientales (Grid) */
+.sound-controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); /* 2 columnas en móvil, más en desktop */
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.sound-control {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    background-color: var(--background-card);
+    position: relative; /* Para la etiqueta Premium */
+    overflow: hidden;
+}
+
+.sound-control label {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.sound-control.disabled-feature {
+    background-color: var(--disabled-color);
+    border-color: var(--disabled-color);
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.sound-control.disabled-feature label {
+    color: var(--disabled-text-color);
+}
+
+.sound-control.disabled-feature input[type="range"] {
+    background: var(--disabled-text-color); /* Pista del slider deshabilitada */
+}
+.sound-control.disabled-feature input[type="range"]::-webkit-slider-thumb {
+    background: var(--disabled-text-color); /* Pulgar del slider deshabilitado */
+}
+.sound-control.disabled-feature input[type="range"]::-moz-range-thumb {
+    background: var(--disabled-text-color);
+}
+
+
+/* Audios de Sanación (Básico) */
+.healing-audio-item {
+    background-color: var(--background-card);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+}
+
+.healing-audio-item h4 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
+
+.healing-audio-item p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-medium);
+}
+
+.play-preview-button {
+    background-color: var(--accent-color); /* Azul cielo para CTA de previsualización */
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    align-self: flex-start; /* Alinea a la izquierda */
+}
+
+.play-preview-button:hover {
+    background-color: #1976D2; /* Un azul un poco más oscuro */
+}
+
+.download-healing-audio-btn {
+    background-color: var(--disabled-color);
+    color: var(--disabled-text-color);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: not-allowed;
+    opacity: 0.7;
+    align-self: flex-start;
+    position: relative;
+}
+.download-healing-audio-btn .premium-label {
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translate(5px, -5px);
+    border-bottom-left-radius: 6px;
+}
+
+
+/* Mi Biblioteca (Básico) */
+#generated-audios-list-basic .empty-list-message {
+    text-align: center;
+    font-style: italic;
+    color: var(--text-medium);
+    padding: 20px;
+    border: 1px dashed var(--border-light);
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+/* Reproductor de Audio Global */
+#audio-player-section-basic {
+    text-align: center;
+}
+
+.audio-player-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.player-button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 3px 6px rgba(var(--primary-color-rgb), 0.2);
+}
+
+.player-button:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-1px);
+}
+
+.player-button:active {
+    transform: translateY(0);
+}
+
+.progress-bar-container {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#audio-progress-slider-basic {
+    flex-grow: 1;
+    margin: 0; /* Anular márgenes por defecto */
+}
+
+#current-time-basic, #total-duration-basic {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.now-playing-info {
+    font-size: 0.95rem;
+    color: var(--text-medium);
+    margin-top: 10px;
+}
+
+.now-playing-info span {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+
+/* Utilidad para convertir HEX a RGB para RGBA */
+/* NO INCLUIR EN EL CSS FINAL, ES SOLO PARA TU REFERENCIA */
+/* Puedes usar una herramienta en línea o calcularlos manualmente para tus variables */
+/* Por ejemplo, #4CAF50 es 76, 175, 80 */
+/* Luego en tu :root puedes añadir: --primary-color-rgb: 76, 175, 80; */
+/* Y usarlo en rgba(var(--primary-color-rgb), 0.2); */

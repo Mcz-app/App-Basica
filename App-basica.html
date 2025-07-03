@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="basic">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peacefreq Wellness Studio - Plan Básico</title>
+    <link rel="stylesheet" href="App-basica.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="peacefreq-app-container basic-theme">
+        <section class="module-container">
+            <h1>Peacefreq Wellness Studio</h1>
+            <p class="section-instructions" style="text-align: center;">Explora el poder transformador del sonido. Crea y experimenta frecuencias únicas para tu bienestar personal.</p>
+            <p style="text-align: center; font-weight: 600; color: var(--primary-color);">Estás en el Plan Básico - ¡Gratuito!</p>
+            <div class="upgrade-prompt-banner">
+                <p>¿Quieres más? Desbloquea todas las funciones, descargas ilimitadas y audios exclusivos. <a href="premium-plan.html" class="upgrade-link">¡Actualiza a Premium!</a></p>
+            </div>
+        </section>
+
+        <div class="tab-buttons-container">
+            <button class="tab-button active" data-tab="create-audios-basic">Crear Audios</button>
+            <button class="tab-button" data-tab="ambient-mixer-basic">Mezclador de Ambientes</button>
+            <button class="tab-button" data-tab="healing-audios-basic">Audios de Sanación</button>
+            <button class="tab-button" data-tab="my-library-basic">Mi Biblioteca</button>
+        </div>
+
+        <section id="create-audios-tab-content-basic" class="tab-content active module-container">
+            <h2>Crear Audios Personalizados (Básico)</h2>
+            <div class="instructions-box">
+                <h4>Cómo usar esta sección:</h4>
+                <ul>
+                    <li>Experimenta con el <strong>Generador Binaural</strong> y de <strong>Frecuencia Pura</strong> (con opciones limitadas).</li>
+                    <li>Añade un <strong>sonido ambiental</strong> básico para complementar tu frecuencia.</li>
+                    <li>Genera audios de **corta duración** para probar.</li>
+                    <li><span class="premium-feature-callout"><strong>¡Actualiza a Premium</strong> para guardar, descargar y acceder a todas las opciones!</span></li>
+                </ul>
+            </div>
+
+            <div class="sub-tab-buttons-container">
+                <button class="sub-tab-button active" data-sub-tab="binaural-generator-basic">Generador Binaural</button>
+                <button class="sub-tab-button" data-sub-tab="pure-frequency-generator-basic">Generador de Frecuencia Pura</button>
+            </div>
+
+            <div id="binaural-generator-content-basic" class="sub-tab-content active">
+                <h3>Generador de Frecuencias Binaurales (Básico)</h3>
+                <div class="section-instructions">
+                    <p>Experimenta con una frecuencia base limitada. Solo la onda Sine disponible.</p>
+                    <p class="premium-feature-callout"><strong>Rango completo de frecuencias y formas de onda (Square, Triangle, Saw) disponibles en el Plan Premium.</strong></p>
+                </div>
+                <div class="generator-controls">
+                    <label for="binaural-base-frequency-basic" class="control-label">Frecuencia Base (Hz):</label>
+                    <input type="number" id="binaural-base-frequency-basic" value="440" min="200" max="600" step="1">
+                    <input type="range" id="binaural-frequency-slider-basic" min="200" max="600" value="440" step="1">
+                    <div class="frequency-display">Frecuencia actual: <span id="binaural-current-frequency-value-basic">440</span> Hz</div>
+
+                    <label class="control-label">Forma de Onda:</label>
+                    <div class="waveform-buttons">
+                        <button class="waveform-button active" data-type="sine">Sine</button>
+                        <button class="waveform-button disabled-feature" data-type="square" disabled>Square <span class="premium-label">Premium</span></button>
+                        <button class="waveform-button disabled-feature" data-type="triangle" disabled>Triangle <span class="premium-label">Premium</span></button>
+                        <button class="waveform-button disabled-feature" data-type="sawtooth" disabled>Saw <span class="premium-label">Premium</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="pure-frequency-generator-content-basic" class="sub-tab-content">
+                <h3>Generador de Frecuencias Puras (Básico)</h3>
+                <div class="section-instructions">
+                    <p>Elige entre unas pocas frecuencias Solfeggio o ajusta una personalizada en un rango limitado.</p>
+                    <p class="premium-feature-callout"><strong>Biblioteca completa de frecuencias preestablecidas y rango ampliado disponibles en el Plan Premium.</strong></p>
+                </div>
+                <div class="generator-controls">
+                    <label for="pure-preset-frequency-select-basic" class="control-label">Frecuencias Preestablecidas:</label>
+                    <select id="pure-preset-frequency-select-basic">
+                        <option value="custom">Frecuencia Personalizada</option>
+                        <optgroup label="Frecuencias Solfeggio (Limitado)">
+                            <option value="528">528 Hz - Transformación</option>
+                            <option value="432">432 Hz - Armonía</option>
+                        </optgroup>
+                        </select>
+
+                    <label for="pure-base-frequency-basic" class="control-label">Frecuencia Personalizada (Hz):</label>
+                    <input type="number" id="pure-base-frequency-basic" value="440" min="100" max="1000" step="1">
+                    <input type="range" id="pure-frequency-slider-basic" min="100" max="1000" value="440" step="1">
+                    <div class="frequency-display">Frecuencia actual: <span id="pure-current-frequency-value-basic">440</span> Hz</div>
+
+                    <label class="control-label">Forma de Onda:</label>
+                    <div class="waveform-buttons">
+                        <button class="waveform-button active" data-type="sine">Sine</button>
+                        <button class="waveform-button disabled-feature" data-type="square" disabled>Square <span class="premium-label">Premium</span></button>
+                        <button class="waveform-button disabled-feature" data-type="triangle" disabled>Triangle <span class="premium-label">Premium</span></button>
+                        <button class="waveform-button disabled-feature" data-type="sawtooth" disabled>Saw <span class="premium-label">Premium</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <section id="integrated-relaxing-sounds-mixer-basic">
+                <h3>Mezclador de Sonidos Relajantes (Básico)</h3>
+                <div class="section-instructions">
+                    <p>Ajusta el volumen de unos pocos sonidos ambientales básicos para complementar tu frecuencia.</p>
+                    <p class="premium-feature-callout"><strong>Acceso a la biblioteca completa de sonidos y mezcla de múltiples sonidos en el Plan Premium.</strong></p>
+                </div>
+                <div class="sound-controls-grid">
+                    <div class="sound-control">
+                        <label for="rain-volume-basic">Lluvia</label>
+                        <input type="range" id="rain-volume-basic" min="0" max="100" value="0">
+                    </div>
+                    <div class="sound-control">
+                        <label for="sea-volume-basic">Mar</label>
+                        <input type="range" id="sea-volume-basic" min="0" max="100" value="0">
+                    </div>
+                    <div class="sound-control disabled-feature">
+                        <label for="river-volume-basic">Río</label>
+                        <input type="range" id="river-volume-basic" min="0" max="100" value="0" disabled>
+                        <span class="premium-label">Premium</span>
+                    </div>
+                    <div class="sound-control disabled-feature">
+                        <label for="forest-volume-basic">Bosque</label>
+                        <input type="range" id="forest-volume-basic" min="0" max="100" value="0" disabled>
+                        <span class="premium-label">Premium</span>
+                    </div>
+                    </div>
+            </section>
+
+            <section class="module-container no-shadow no-border no-padding">
+                <h3>Dale un Nombre a Tu Audio (Previsualización)</h3>
+                <div class="section-instructions">
+                    <p>Asigna un nombre para tu sesión actual. <span class="premium-feature-callout"><strong>Guarda y descarga tus audios solo con el Plan Premium.</strong></span></p>
+                </div>
+                <input type="text" id="audio-name-input-basic" placeholder="Ej: Mi Frecuencia de Prueba" maxlength="50">
+            </section>
+
+            <section class="module-container no-shadow no-border no-padding">
+                <h3>Generar Tu Audio</h3>
+                <div class="section-instructions">
+                    <p>Selecciona una duración corta y repite si lo deseas. Luego, genera para previsualizar.</p>
+                    <p class="premium-feature-callout"><strong>Duraciones extendidas y opciones avanzadas disponibles en el Plan Premium.</strong></p>
+                </div>
+                <div class="timer-repeat-group">
+                    <div class="control-item">
+                        <label for="timer-duration-basic">Duración</label>
+                        <select id="timer-duration-basic">
+                            <option value="60">1 min</option>
+                            <option value="120">2 min</option>
+                            <option value="300">5 min</option>
+                            </select>
+                    </div>
+                    <div class="control-item">
+                        <label for="repeat-audio-basic">Repetición</label>
+                        <select id="repeat-audio-basic">
+                            <option value="off">Off</option>
+                            <option value="on">On</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="play-fade-buttons-group">
+                    <button id="generate-basic-audio-button" class="peacefreq-primary-call-to-action basic-cta">Generar Audio</button>
+                </div>
+            </section>
+        </section>
+
+        <section id="ambient-mixer-tab-content-basic" class="tab-content module-container">
+            <h2>Mezclador de Ambientes Puros (Básico)</h2>
+            <div class="instructions-box">
+                <h4>Cómo usar esta sección:</h4>
+                <ul>
+                    <li>Disfruta de sonidos ambientales básicos para relajación.</li>
+                    <li><span class="premium-feature-callout"><strong>¡Actualiza a Premium</strong> para acceder a la biblioteca completa de sonidos, guardar y descargar!</span></li>
+                </ul>
+            </div>
+
+            <section id="ambient-mixer-controls-basic">
+                <h3>Selecciona y Mezcla Tus Sonidos (Básico)</h3>
+                <div class="section-instructions">
+                    <p>Ajusta el volumen de un par de sonidos para crear tu ambiente perfecto.</p>
+                    <p class="premium-feature-callout"><strong>Todos los sonidos de la biblioteca completa están disponibles en el Plan Premium.</strong></p>
+                </div>
+                <div class="sound-controls-grid">
+                    <div class="sound-control">
+                        <label for="ambient-rain-volume-basic">Lluvia</label>
+                        <input type="range" id="ambient-rain-volume-basic" min="0" max="100" value="0">
+                    </div>
+                    <div class="sound-control">
+                        <label for="ambient-sea-volume-basic">Mar</label>
+                        <input type="range" id="ambient-sea-volume-basic" min="0" max="100" value="0">
+                    </div>
+                    <div class="sound-control disabled-feature">
+                        <label for="ambient-river-volume-basic">Río</label>
+                        <input type="range" id="ambient-river-volume-basic" min="0" max="100" value="0" disabled>
+                        <span class="premium-label">Premium</span>
+                    </div>
+                    </div>
+            </section>
+
+            <section class="module-container no-shadow no-border no-padding">
+                <h3>Dale un Nombre a Tu Ambiente (Previsualización)</h3>
+                <div class="section-instructions">
+                    <p>Asigna un nombre para tu sesión actual. <span class="premium-feature-callout"><strong>Guarda y descarga tus ambientes solo con el Plan Premium.</strong></span></p>
+                </div>
+                <input type="text" id="ambient-audio-name-input-basic" placeholder="Ej: Ambiente Básico de Lluvia" maxlength="50">
+            </section>
+
+            <section class="module-container no-shadow no-border no-padding">
+                <h3>Generar Tu Ambiente</h3>
+                <div class="section-instructions">
+                    <p>Selecciona una duración corta y repite si lo deseas. Luego, genera para previsualizar.</p>
+                    <p class="premium-feature-callout"><strong>Duraciones extendidas y opciones avanzadas disponibles en el Plan Premium.</strong></p>
+                </div>
+                <div class="timer-repeat-group">
+                    <div class="control-item">
+                        <label for="ambient-timer-duration-basic">Duración</label>
+                        <select id="ambient-timer-duration-basic">
+                            <option value="60">1 min</option>
+                            <option value="120">2 min</option>
+                            <option value="300">5 min</option>
+                            </select>
+                    </div>
+                    <div class="control-item">
+                        <label for="ambient-repeat-audio-basic">Repetición</label>
+                        <select id="ambient-repeat-audio-basic">
+                            <option value="off">Off</option>
+                            <option value="on">On</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="play-fade-buttons-group">
+                    <button id="generate-ambient-audio-button-basic" class="peacefreq-primary-call-to-action basic-cta">Generar Ambiente</button>
+                </div>
+            </section>
+        </section>
+
+        <section id="healing-audios-tab-content-basic" class="tab-content module-container">
+            <h2>Audios de Sanación (Vista Previa)</h2>
+            <div class="instructions-box">
+                <h4>Cómo usar esta sección:</h4>
+                <ul>
+                    <li>Explora los títulos y descripciones de nuestros audios exclusivos.</li>
+                    <li>Puedes escuchar un <strong>fragmento de previsualización</strong> de cada audio.</li>
+                    <li><span class="premium-feature-callout"><strong>¡Actualiza a Premium</strong> para acceder a la biblioteca completa de audios de sanación y descargarlos ilimitadamente!</span></li>
+                </ul>
+            </div>
+            <div id="healing-audio-list-basic">
+                <div class="healing-audio-item">
+                    <h4>Relajación Profunda (Fragmento)</h4>
+                    <p>Un audio diseñado para inducir un estado de calma profunda. Disponible completo en Premium.</p>
+                    <button class="play-preview-button basic-cta" data-audio-src="audio/preview_deep_relaxation.mp3">Escuchar Previa (30s)</button>
+                    <button class="download-healing-audio-btn disabled-feature" disabled>Descargar <span class="premium-label">Premium</span></button>
+                </div>
+                <div class="healing-audio-item">
+                    <h4>Enfoque y Claridad (Fragmento)</h4>
+                    <p>Mejora la concentración y la claridad mental. Disponible completo en Premium.</p>
+                    <button class="play-preview-button basic-cta" data-audio-src="audio/preview_focus_clarity.mp3">Escuchar Previa (30s)</button>
+                    <button class="download-healing-audio-btn disabled-feature" disabled>Descargar <span class="premium-label">Premium</span></button>
+                </div>
+                </div>
+        </section>
+
+        <section id="my-library-tab-content-basic" class="tab-content module-container">
+            <h2>Tu Biblioteca (Plan Básico)</h2>
+            <div class="instructions-box">
+                <h4>Funciones de la Biblioteca:</h4>
+                <ul>
+                    <li>Esta sección está disponible para **usuarios Premium**.</li>
+                    <li>En el Plan Premium, podrás **guardar todas tus creaciones**, gestionarlas y descargarlas ilimitadamente.</li>
+                    <li><span class="premium-feature-callout"><strong>¡Actualiza a Premium para desbloquear tu propia biblioteca personalizada!</strong></span></li>
+                </ul>
+            </div>
+            <div id="generated-audios-list-basic">
+                <p class="empty-list-message">Ningún audio guardado. Las funciones de guardar, editar y descargar están disponibles en el Plan Premium.</p>
+            </div>
+            <div class="upgrade-prompt-banner bottom-banner">
+                <p>¿Listo para guardar todas tus creaciones? <a href="premium-plan.html" class="upgrade-link">¡Obtén el Plan Premium ahora!</a></p>
+            </div>
+        </section>
+
+        <section id="audio-player-section-basic" class="module-container">
+            <h2>Reproduciendo Ahora</h2>
+            <div class="audio-player-controls">
+                <button id="player-play-pause-button-basic" class="player-button" aria-label="Reproducir o Pausar"><i class="fas fa-play"></i></button>
+                <div class="progress-bar-container">
+                    <div id="current-time-basic">00:00</div>
+                    <input type="range" id="audio-progress-slider-basic" value="0" min="0" max="100" disabled>
+                    <div id="total-duration-basic">00:00</div>
+                </div>
+                <button id="player-stop-button-basic" class="player-button" aria-label="Detener"><i class="fas fa-stop"></i></button>
+            </div>
+            <p class="now-playing-info">Ahora reproduciendo: <span id="now-playing-audio-name-basic"></span></p>
+
+            <div class="instructions-box">
+                <h4>Consejo de escucha:</h4>
+                <ul>
+                    <li>Para una experiencia óptima con frecuencias, utiliza <strong>auriculares de buena calidad</strong>.</li>
+                    <li>Experimenta con el volumen; a veces, un sonido sutil es más efectivo para el bienestar.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="final-cta-basic" class="module-container">
+            <h3>¡Gracias por explorar Peacefreq Wellness Studio!</h3>
+            <p class="section-instructions">Esperamos que disfrutes de estas herramientas básicas. Desbloquea todo el potencial con el plan Premium.</p>
+            <button class="peacefreq-primary-call-to-action full-width-cta">¡Actualiza a Premium ahora!</button>
+        </section>
+    </main>
+
+    <script src="App-basica.js"></script>
+</body>
+</html>
